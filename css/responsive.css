@@ -1,0 +1,115 @@
+/* ============================================================
+   LUXURY BIRTHDAY EXPERIENCE — responsive.css
+   Responsive: Navbar · Gallery · Sections · All Breakpoints
+   ============================================================ */
+
+/* ============================================================
+   NAVBAR — RESPONSIVE (≤ 900px → hamburger menu)
+============================================================ */
+@media (max-width: 900px) {
+  .hamburger { display: flex; }
+
+  .nav-links {
+    position: fixed;
+    top: 0; right: -100%;
+    width: min(300px, 80vw);
+    height: 100dvh;
+    background: rgba(3,10,25,0.97);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2.5rem;
+    transition: right 0.5s var(--ease-luxury);
+    opacity: 1;
+    transform: none;
+    border-left: 1px solid var(--glass-border);
+    z-index: 2000;
+  }
+  .nav-links.open { right: 0; }
+  .nav-link { font-size: 1rem; }
+
+  /* Gallery: smaller nav arrows on tablet */
+  .gallery-prev, .gallery-next { width: 38px !important; height: 38px !important; }
+
+  /* Reasons: 2-column grid — equal widths */
+  .reasons-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+  }
+}
+
+/* ============================================================
+   TABLET — ≤ 768px
+============================================================ */
+@media (max-width: 768px) {
+  :root {
+    --nav-h: 64px;
+    --section-pad: clamp(4rem, 10vw, 5.5rem);
+  }
+
+  .hero-script { font-size: clamp(3.5rem, 12vw, 5.5rem); }
+  .hero-serif  { font-size: clamp(2.4rem, 9.5vw, 4.5rem); }
+  .message-card { padding: 2rem 1.5rem; }
+  .btn-luxury { padding: 0.9rem 2rem; }
+  .hero-orb-1, .hero-orb-2 { filter: blur(60px); }
+  .reason-card { padding: 2rem 1.6rem; }
+  .finale-glow-ring { width: 300px; height: 300px; }
+  .message-final-text { font-size: clamp(1.5rem, 6vw, 2rem); }
+}
+
+/* ============================================================
+   MOBILE SMALL — ≤ 600px
+============================================================ */
+@media (max-width: 600px) {
+  /* Wishes stack single column */
+  .message-wishes { grid-template-columns: 1fr; }
+}
+
+/* ============================================================
+   MOBILE — ≤ 560px
+============================================================ */
+@media (max-width: 560px) {
+  /* Reasons: single column */
+  .reasons-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}
+
+/* ============================================================
+   MOBILE — ≤ 480px
+============================================================ */
+@media (max-width: 480px) {
+  .hero-script { font-size: clamp(3rem, 15vw, 5rem); }
+  .hero-serif  { font-size: clamp(2.2rem, 12vw, 4rem); letter-spacing: 0.2em; padding-left: 0.2em; }
+  .hero-name   { font-size: clamp(0.62rem, 3vw, 0.8rem); width: clamp(120px, 70vw, 200px); }
+  .reason-title { font-size: 1.1rem; }
+  .message-typewriter-wrap { padding-bottom: 2rem; margin-bottom: 2rem; }
+  .typewriter-text { min-height: 5em; font-size: clamp(1.1rem, 5vw, 1.4rem); }
+  .wish-item p { font-size: 0.96rem; }
+
+  /* On very small screens, hide arrows — swipe is enough */
+  .gallery-prev, .gallery-next { display: none !important; }
+  .gallery-hint p { font-size: 0.6rem; }
+}
+
+/* ============================================================
+   MOBILE XS — ≤ 380px
+============================================================ */
+@media (max-width: 380px) {
+  .hero-script { font-size: clamp(2.8rem, 14vw, 4.5rem); }
+  .hero-serif  { font-size: clamp(2rem, 11vw, 3.5rem); letter-spacing: 0.15em; padding-left: 0.15em; }
+}
+
+/* ============================================================
+   PERFORMANCE: prefers-reduced-motion
+============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
